@@ -1,0 +1,15 @@
+# Dependencias y entornos virtuales
+node_modules/
+venv/
+.venv/
+
+# Variables privadas con contraseñas locales
+.env
+backend/.env
+
+# Archivos temporales y respaldos previos
+docs/entregas_previas/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

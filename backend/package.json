@@ -1,0 +1,18 @@
+{
+  "name": "11leven",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sistema web y API REST conectada a PostgreSQL 18 para gestión táctica y consulta de alineaciones de la Copa Mundial de la FIFA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:setup": "node scripts/setupDatabase.js",
+    "test:integration": "node scripts/testIntegration.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.23.1"
+  }
+}

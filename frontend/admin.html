@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administración | 11Leven</title>
+  <link rel="icon" href="img/app-icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/form-help.css">
+</head>
+<body>
+  <header class="site-header dark">
+    <a href="/" class="brand"><img src="img/logo-blanco.svg" alt="11Leven"></a>
+    <nav>
+      <a href="/">Hub de Mundiales</a>
+      <a href="torneo.html?anio=2026">Mundial 2026</a>
+      <a class="active" href="admin.html">Administración</a>
+      <button id="logout" class="logout-button">Salir</button>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <aside>
+      <span class="eyebrow">Panel de Control · PostgreSQL</span>
+      <h1>Administración</h1>
+      <p>Gestiona las 12 tablas del modelo, ejecuta procedimientos almacenados y audita triggers.</p>
+      <div class="tabs">
+        <button data-tab="alineaciones" class="active">Alineaciones (Principal)</button>
+        <button data-tab="partidos">Partidos</button>
+        <button data-tab="selecciones">Selecciones</button>
+        <button data-tab="directores_tecnicos">Directores Técnicos</button>
+        <button data-tab="jugadores">Jugadores</button>
+        <button data-tab="torneos">Mundiales (Torneos)</button>
+        <button data-tab="federaciones">Federaciones</button>
+        <button data-tab="estadios">Estadios</button>
+        <button data-tab="usuarios">Usuarios</button>
+        <button data-tab="notificaciones">Notificaciones</button>
+        <button data-tab="historial-alineaciones">Historial (Trigger RN-12)</button>
+        <button data-tab="reportes">Reportes BD (R3 y R5)</button>
+      </div>
+    </aside>
+
+    <section class="admin-content">
+      <div id="flash" class="notice" hidden></div>
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" id="resourceLabel">Caso de Uso Principal · Vista R6</span>
+          <h2 id="resourceTitle">Alineaciones</h2>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input id="adminSearchInput" type="search" placeholder="Filtrar en tabla…" style="padding:9px 12px;border:1px solid #cfd6d1;border-radius:8px;background:white;min-width:200px">
+          <label id="yearFilterWrap" style="font-size:12px;font-weight:800;color:#4c5750;display:flex;align-items:center;gap:8px">
+            Edición:
+            <select id="adminYearFilter" style="padding:9px 12px;border:1px solid #cfd6d1;border-radius:8px;background:white;font-weight:700">
+              <option value="2026" selected>Mundial 2026</option>
+              <option value="2022">Mundial 2022</option>
+              <option value="2018">Mundial 2018</option>
+              <option value="2014">Mundial 2014</option>
+              <option value="2010">Mundial 2010</option>
+              <option value="2006">Mundial 2006</option>
+              <option value="2002">Mundial 2002</option>
+              <option value="1998">Mundial 1998</option>
+              <option value="1994">Mundial 1994</option>
+              <option value="1990">Mundial 1990</option>
+              <option value="1986">Mundial 1986</option>
+              <option value="">Todos los mundiales</option>
+            </select>
+          </label>
+          <button class="primary" id="newRecord">+ Nuevo registro</button>
+        </div>
+      </div>
+
+      <div id="reportsPanel" hidden></div>
+
+      <div class="table-wrap" id="tableContainer">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="recordDialog">
+    <form id="recordForm">
+      <div class="dialog-title">
+        <div>
+          <span class="eyebrow">Formulario</span>
+          <h2 id="formTitle">Nuevo registro</h2>
+        </div>
+        <button type="button" class="icon-button close-dialog" aria-label="Cerrar">×</button>
+      </div>
+
+      <div id="dialogNotice" class="notice" hidden></div>
+      <input type="hidden" id="recordId">
+      <div id="formFields" class="form-grid"></div>
+
+      <div id="playerPicker" hidden>
+        <div class="picker-heading">
+          <h3>Convocatoria de jugadores (Transacción todo o nada · CALL pr_guardar_alineacion)</h3>
+          <p id="pickerSummary">Selecciona exactamente 11 titulares acordes a la formación táctica y los suplentes deseados.</p>
+        </div>
+        <div id="playersList" class="players-list"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="ghost close-dialog">Cancelar</button>
+        <button type="submit" class="primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="syncDialog">
+    <form id="syncForm">
+      <div class="dialog-title">
+        <div>
+          <span class="eyebrow">Procedimiento Almacenado · RF-06</span>
+          <h2 id="syncTitle">Sincronizar plantilla (JSON)</h2>
+        </div>
+        <button type="button" class="icon-button close-sync" aria-label="Cerrar">×</button>
+      </div>
+      <div id="syncNotice" class="notice" hidden></div>
+      <input type="hidden" id="syncTeamId">
+      <p class="muted" style="margin-top:0;margin-bottom:12px">
+        Envía un arreglo JSON a <code>CALL pr_sincronizar_plantilla</code>. Inserta nuevos dorsales o actualiza existentes de forma atómica (máximo reglamentario: 26 jugadores por selección).
+      </p>
+      <label style="display:block;font-size:12px;font-weight:800;color:#4c5750">
+        Lote JSON de jugadores
+        <textarea id="syncJsonInput" rows="9" style="display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #cfd6d1;border-radius:8px;font-family:monospace;font-size:12px" required></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="ghost close-sync">Cancelar</button>
+        <button type="submit" class="primary">Ejecutar sincronización</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
