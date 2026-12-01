@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundial | 11Leven</title>
+  <link rel="icon" href="img/app-icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/tournament.css">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/custom-matches.css">
+  <link rel="stylesheet" href="css/user-notifications.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand"><img src="img/logo-principal.svg" alt="11Leven"></a>
+    <nav>
+      <a href="/">Mundiales</a>
+      <a class="active" href="torneo.html?anio=2026" id="navCurrentTournament">Mundial</a>
+      <a href="admin.html">Administración</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="tournament-nav-bar">
+      <div>
+        <a class="back" href="/" style="margin-bottom:0">← Volver al Hub de Mundiales</a>
+      </div>
+      <div class="tournament-pills" id="tournamentPills">
+        <!-- Generado dinámicamente -->
+      </div>
+    </div>
+
+    <div id="tournamentHero" class="tournament-hero">
+      <div class="skeleton" style="width:100%;height:140px"></div>
+    </div>
+
+    <div class="tournament-view-tabs" role="tablist" aria-label="Vistas del Mundial">
+      <button type="button" class="view-tab active" data-view="overview" role="tab" aria-selected="true">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Vista General del Mundial
+      </button>
+      <button type="button" class="view-tab" data-view="explorer" role="tab" aria-selected="false">
+        <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Buscador
+      </button>
+    </div>
+
+    <div id="status" class="notice" hidden></div>
+
+    <div id="viewOverview" class="view-panel active">
+      <div id="partidos">
+        <div class="match-grid">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="viewExplorer" class="view-panel">
+      <section class="query-explorer-box">
+        <div class="query-explorer-header">
+          <div>
+            <span class="eyebrow">Explorador del Torneo</span>
+            <h2 id="explorerTitle">Buscador Profundo del Mundial</h2>
+            <p>Busca partidos, estadios, jugadores y selecciones de esta edición.</p>
+          </div>
+        </div>
+
+        <form id="explorerForm" class="query-search-form">
+          <div class="query-input-wrap">
+            <span class="query-input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input
+              type="search"
+              id="explorerKeyword"
+              placeholder="Escribe una palabra clave: país, jugador, estadio, ciudad, fase, posición, dorsal o confederación..."
+              autocomplete="off"
+            >
+          </div>
+          <button type="submit" class="primary query-submit-btn">Buscar</button>
+          <button type="button" id="explorerClear" class="ghost">Limpiar</button>
+        </form>
+
+        <div class="query-controls-row">
+          <div class="query-entity-chips" id="explorerEntityChips" role="group" aria-label="Filtrar por entidad">
+            <button type="button" class="entity-chip active" data-entity="all">Todo</button>
+            <button type="button" class="entity-chip" data-entity="partidos">Partidos</button>
+            <button type="button" class="entity-chip" data-entity="estadios">Estadios</button>
+            <button type="button" class="entity-chip" data-entity="jugadores">Jugadores</button>
+            <button type="button" class="entity-chip" data-entity="selecciones">Selecciones</button>
+          </div>
+
+          <div class="query-extra-filters">
+            <label class="query-select-label">
+              <span>Posición</span>
+              <select id="explorerPosicion">
+                <option value="">Todas</option>
+                <option value="Portero">Portero</option>
+                <option value="Defensa">Defensa</option>
+                <option value="Mediocampista">Mediocampista</option>
+                <option value="Delantero">Delantero</option>
+              </select>
+            </label>
+            <label class="query-select-label">
+              <span>Estado partido</span>
+              <select id="explorerEstado">
+                <option value="">Todos</option>
+                <option value="Finalizado">Finalizado</option>
+                <option value="Programado">Programado</option>
+                <option value="En juego">En juego</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="query-suggestions">
+          <span>Consultas rápidas:</span>
+          <button type="button" class="suggestion-chip" data-q="Argentina">Argentina</button>
+          <button type="button" class="suggestion-chip" data-q="Brasil">Brasil</button>
+          <button type="button" class="suggestion-chip" data-q="Final">Final</button>
+          <button type="button" class="suggestion-chip" data-q="Delantero">Delantero</button>
+          <button type="button" class="suggestion-chip" data-q="CONMEBOL">CONMEBOL</button>
+          <button type="button" class="suggestion-chip" data-q="UEFA">UEFA</button>
+          <button type="button" class="suggestion-chip" data-q="10">Dorsal 10</button>
+        </div>
+      </section>
+
+      <div id="explorerTelemetry" class="query-telemetry" hidden></div>
+      <div id="explorerResults" class="query-results"></div>
+    </div>
+  </main>
+
+  <footer>11Leven · Archivo Histórico y Táctico de la Copa Mundial de la FIFA</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/torneo.js"></script>
+  <script src="js/user-notifications.js"></script>
+</body>
+</html>

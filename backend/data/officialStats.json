@@ -1,0 +1,1019 @@
+[
+  {
+    "edicion": 1986,
+    "top_10_goleadores": [
+      {
+        "nombre": "Gary Lineker (Inglaterra)",
+        "valor": 6
+      },
+      {
+        "nombre": "Diego Maradona (Argentina)",
+        "valor": 5
+      },
+      {
+        "nombre": "Careca (Brasil)",
+        "valor": 5
+      },
+      {
+        "nombre": "Emilio Butragueno (España)",
+        "valor": 5
+      },
+      {
+        "nombre": "Alessandro Altobelli (Italia)",
+        "valor": 4
+      },
+      {
+        "nombre": "Igor Belanov (Unión Soviética)",
+        "valor": 4
+      },
+      {
+        "nombre": "Jorge Valdano (Argentina)",
+        "valor": 4
+      },
+      {
+        "nombre": "Preben Elkjaer Larsen (Dinamarca)",
+        "valor": 4
+      },
+      {
+        "nombre": "Nico Claesen (Bélgica)",
+        "valor": 3
+      },
+      {
+        "nombre": "Rudi Voeller (Alemania Federal)",
+        "valor": 3
+      }
+    ],
+    "top_10_asistidores": [],
+    "top_10_regateadores": [
+      {
+        "nombre": "Jan Ceulemans (Bélgica)",
+        "valor": 24
+      },
+      {
+        "nombre": "Diego Maradona (Argentina)",
+        "valor": 20
+      },
+      {
+        "nombre": "Luis Fernandez (Francia)",
+        "valor": 18
+      },
+      {
+        "nombre": "Socrates (Brasil)",
+        "valor": 17
+      },
+      {
+        "nombre": "Karl-Heinz Rummenigge (Alemania Federal)",
+        "valor": 17
+      },
+      {
+        "nombre": "Careca (Brasil)",
+        "valor": 16
+      },
+      {
+        "nombre": "Jorge Valdano (Argentina)",
+        "valor": 15
+      },
+      {
+        "nombre": "Klaus Allofs (Alemania Federal)",
+        "valor": 15
+      },
+      {
+        "nombre": "Jean-Pierre Papin (Francia)",
+        "valor": 14
+      },
+      {
+        "nombre": "Sergio Batista (Argentina)",
+        "valor": 14
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Unión Soviética",
+        "promedio_goles": 3
+      },
+      {
+        "equipo": "Dinamarca",
+        "promedio_goles": 2.5
+      },
+      {
+        "equipo": "España",
+        "promedio_goles": 2.2
+      },
+      {
+        "equipo": "Brasil",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Argentina",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Francia",
+        "promedio_goles": 1.71
+      },
+      {
+        "equipo": "Bélgica",
+        "promedio_goles": 1.71
+      },
+      {
+        "equipo": "Inglaterra",
+        "promedio_goles": 1.4
+      },
+      {
+        "equipo": "Corea del Sur",
+        "promedio_goles": 1.33
+      },
+      {
+        "equipo": "Italia",
+        "promedio_goles": 1.25
+      }
+    ]
+  },
+  {
+    "edicion": 1990,
+    "top_10_goleadores": [
+      {
+        "nombre": "Salvatore Schillaci (Italia)",
+        "valor": 6
+      },
+      {
+        "nombre": "Tomas Skuhravy (Checoslovaquia)",
+        "valor": 5
+      },
+      {
+        "nombre": "Lothar Matthaeus (Alemania Federal)",
+        "valor": 4
+      },
+      {
+        "nombre": "Gary Lineker (Inglaterra)",
+        "valor": 4
+      },
+      {
+        "nombre": "Roger Milla (Camerún)",
+        "valor": 4
+      },
+      {
+        "nombre": "Michel (España)",
+        "valor": 4
+      },
+      {
+        "nombre": "Rudi Voeller (Alemania Federal)",
+        "valor": 3
+      },
+      {
+        "nombre": "Juergen Klinsmann (Alemania Federal)",
+        "valor": 3
+      },
+      {
+        "nombre": "Andreas Brehme (Alemania Federal)",
+        "valor": 3
+      },
+      {
+        "nombre": "David Platt (Inglaterra)",
+        "valor": 3
+      }
+    ],
+    "top_10_asistidores": [],
+    "top_10_regateadores": [
+      {
+        "nombre": "Salvatore Schillaci (Italia)",
+        "valor": 19
+      },
+      {
+        "nombre": "Lothar Matthaeus (Alemania Federal)",
+        "valor": 17
+      },
+      {
+        "nombre": "Juergen Klinsmann (Alemania Federal)",
+        "valor": 17
+      },
+      {
+        "nombre": "Gary Lineker (Inglaterra)",
+        "valor": 17
+      },
+      {
+        "nombre": "Claudio Caniggia (Argentina)",
+        "valor": 16
+      },
+      {
+        "nombre": "David Platt (Inglaterra)",
+        "valor": 15
+      },
+      {
+        "nombre": "Thomas Haessler (Alemania Federal)",
+        "valor": 13
+      },
+      {
+        "nombre": "Chris Waddle (Inglaterra)",
+        "valor": 13
+      },
+      {
+        "nombre": "Jose Basualdo (Argentina)",
+        "valor": 11
+      },
+      {
+        "nombre": "Bernardo Redin (Colombia)",
+        "valor": 11
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Alemania Federal",
+        "promedio_goles": 2.14
+      },
+      {
+        "equipo": "Checoslovaquia",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Yugoslavia",
+        "promedio_goles": 1.6
+      },
+      {
+        "equipo": "Bélgica",
+        "promedio_goles": 1.5
+      },
+      {
+        "equipo": "España",
+        "promedio_goles": 1.5
+      },
+      {
+        "equipo": "Italia",
+        "promedio_goles": 1.43
+      },
+      {
+        "equipo": "Camerún",
+        "promedio_goles": 1.4
+      },
+      {
+        "equipo": "Unión Soviética",
+        "promedio_goles": 1.33
+      },
+      {
+        "equipo": "Inglaterra",
+        "promedio_goles": 1.14
+      },
+      {
+        "equipo": "Colombia",
+        "promedio_goles": 1
+      }
+    ]
+  },
+  {
+    "edicion": 1994,
+    "top_10_goleadores": [
+      {
+        "nombre": "Oleg Salenko (Rusia)",
+        "valor": 6
+      },
+      {
+        "nombre": "Hristo Stoichkov (Bulgaria)",
+        "valor": 6
+      },
+      {
+        "nombre": "Juergen Klinsmann (Alemania)",
+        "valor": 5
+      },
+      {
+        "nombre": "Romário (Romário de Souza Faria) (Brasil)",
+        "valor": 5
+      },
+      {
+        "nombre": "Kennet Andersson (Suecia)",
+        "valor": 5
+      },
+      {
+        "nombre": "Roberto Baggio (Italia)",
+        "valor": 5
+      },
+      {
+        "nombre": "Florin Raducioiu (Rumania)",
+        "valor": 4
+      },
+      {
+        "nombre": "Martin Dahlin (Suecia)",
+        "valor": 4
+      },
+      {
+        "nombre": "Gabriel Batistuta (Argentina)",
+        "valor": 4
+      },
+      {
+        "nombre": "Gheorghe Hagi (Rumania)",
+        "valor": 3
+      }
+    ],
+    "top_10_asistidores": [],
+    "top_10_regateadores": [
+      {
+        "nombre": "Romário (Romário de Souza Faria) (Brasil)",
+        "valor": 20
+      },
+      {
+        "nombre": "Hristo Stoichkov (Bulgaria)",
+        "valor": 19
+      },
+      {
+        "nombre": "Juergen Klinsmann (Alemania)",
+        "valor": 18
+      },
+      {
+        "nombre": "Tomas Brolin (Suecia)",
+        "valor": 18
+      },
+      {
+        "nombre": "Kennet Andersson (Suecia)",
+        "valor": 18
+      },
+      {
+        "nombre": "Roberto Baggio (Italia)",
+        "valor": 16
+      },
+      {
+        "nombre": "Iordan Letchkov (Bulgaria)",
+        "valor": 16
+      },
+      {
+        "nombre": "Bebeto (Brasil)",
+        "valor": 16
+      },
+      {
+        "nombre": "Goikoetxea (España)",
+        "valor": 15
+      },
+      {
+        "nombre": "Dennis Bergkamp (Países Bajos)",
+        "valor": 15
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Rusia",
+        "promedio_goles": 2.33
+      },
+      {
+        "equipo": "Suecia",
+        "promedio_goles": 2.14
+      },
+      {
+        "equipo": "España",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Rumania",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Argentina",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Alemania",
+        "promedio_goles": 1.8
+      },
+      {
+        "equipo": "Nigeria",
+        "promedio_goles": 1.75
+      },
+      {
+        "equipo": "Países Bajos",
+        "promedio_goles": 1.6
+      },
+      {
+        "equipo": "Brasil",
+        "promedio_goles": 1.57
+      },
+      {
+        "equipo": "Bulgaria",
+        "promedio_goles": 1.43
+      }
+    ]
+  },
+  {
+    "edicion": 1998,
+    "top_10_goleadores": [
+      {
+        "nombre": "Davor Suker (Croacia)",
+        "valor": 6
+      },
+      {
+        "nombre": "Christian Vieri (Italia)",
+        "valor": 5
+      },
+      {
+        "nombre": "Gabriel Batistuta (Argentina)",
+        "valor": 5
+      },
+      {
+        "nombre": "Marcelo Salas (Chile)",
+        "valor": 4
+      },
+      {
+        "nombre": "Luis Hernandez (México)",
+        "valor": 4
+      },
+      {
+        "nombre": "Ronaldo (Brasil)",
+        "valor": 4
+      },
+      {
+        "nombre": "Cesar Sampaio (Brasil)",
+        "valor": 3
+      },
+      {
+        "nombre": "Thierry Henry (Francia)",
+        "valor": 3
+      },
+      {
+        "nombre": "Juergen Klinsmann (Alemania)",
+        "valor": 3
+      },
+      {
+        "nombre": "Rivaldo (Brasil)",
+        "valor": 3
+      }
+    ],
+    "top_10_asistidores": [],
+    "top_10_regateadores": [
+      {
+        "nombre": "Davor Suker (Croacia)",
+        "valor": 29
+      },
+      {
+        "nombre": "Bebeto (Brasil)",
+        "valor": 21
+      },
+      {
+        "nombre": "Dennis Bergkamp (Países Bajos)",
+        "valor": 19
+      },
+      {
+        "nombre": "Mario Stanic (Croacia)",
+        "valor": 19
+      },
+      {
+        "nombre": "Robert Jarni (Croacia)",
+        "valor": 19
+      },
+      {
+        "nombre": "Rivaldo (Brasil)",
+        "valor": 17
+      },
+      {
+        "nombre": "Brian Laudrup (Dinamarca)",
+        "valor": 17
+      },
+      {
+        "nombre": "Oliver Bierhoff (Alemania)",
+        "valor": 17
+      },
+      {
+        "nombre": "Dunga (Brasil)",
+        "valor": 15
+      },
+      {
+        "nombre": "Gabriel Batistuta (Argentina)",
+        "valor": 15
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "España",
+        "promedio_goles": 2.67
+      },
+      {
+        "equipo": "Francia",
+        "promedio_goles": 2.14
+      },
+      {
+        "equipo": "Brasil",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "México",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Argentina",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Países Bajos",
+        "promedio_goles": 1.86
+      },
+      {
+        "equipo": "Dinamarca",
+        "promedio_goles": 1.8
+      },
+      {
+        "equipo": "Inglaterra",
+        "promedio_goles": 1.75
+      },
+      {
+        "equipo": "Marruecos",
+        "promedio_goles": 1.67
+      },
+      {
+        "equipo": "Italia",
+        "promedio_goles": 1.6
+      }
+    ]
+  },
+  {
+    "edicion": 2002,
+    "top_10_goleadores": [
+      {
+        "nombre": "Ronaldo",
+        "valor": 8
+      }
+    ],
+    "top_10_asistidores": [
+      {
+        "nombre": "Michael Ballack",
+        "valor": 4
+      }
+    ],
+    "top_10_regateadores": [
+      {
+        "nombre": "El Hadji Diouf",
+        "valor": 35
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Promedio Todo el Torneo",
+        "promedio_goles": 2.52
+      },
+      {
+        "equipo": "Promedio Campeón",
+        "promedio_goles": 2.57
+      }
+    ]
+  },
+  {
+    "edicion": 2006,
+    "top_10_goleadores": [
+      {
+        "nombre": "Miroslav Klose",
+        "valor": 5
+      }
+    ],
+    "top_10_asistidores": [
+      {
+        "nombre": "Francesco Totti",
+        "valor": 4
+      }
+    ],
+    "top_10_regateadores": [
+      {
+        "nombre": "Cristiano Ronaldo",
+        "valor": 31
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Promedio Todo el Torneo",
+        "promedio_goles": 2.3
+      },
+      {
+        "equipo": "Promedio Campeón",
+        "promedio_goles": 1.71
+      }
+    ]
+  },
+  {
+    "edicion": 2010,
+    "top_10_goleadores": [
+      {
+        "nombre": "Thomas Müller",
+        "valor": 5
+      }
+    ],
+    "top_10_asistidores": [
+      {
+        "nombre": "Múltiples jugadores",
+        "valor": 3
+      }
+    ],
+    "top_10_regateadores": [
+      {
+        "nombre": "Lionel Messi",
+        "valor": 31
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Promedio Todo el Torneo",
+        "promedio_goles": 2.27
+      },
+      {
+        "equipo": "Promedio Campeón",
+        "promedio_goles": 1.14
+      }
+    ]
+  },
+  {
+    "edicion": 2014,
+    "top_10_goleadores": [
+      {
+        "nombre": "James Rodríguez",
+        "valor": 6
+      }
+    ],
+    "top_10_asistidores": [
+      {
+        "nombre": "Juan Cuadrado",
+        "valor": 4
+      }
+    ],
+    "top_10_regateadores": [
+      {
+        "nombre": "Lionel Messi",
+        "valor": 46
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Promedio Todo el Torneo",
+        "promedio_goles": 2.67
+      },
+      {
+        "equipo": "Promedio Campeón",
+        "promedio_goles": 2.57
+      }
+    ]
+  },
+  {
+    "edicion": 2018,
+    "top_10_goleadores": [
+      {
+        "nombre": "Harry Kane",
+        "valor": 6
+      }
+    ],
+    "top_10_asistidores": [
+      {
+        "nombre": "Múltiples jugadores",
+        "valor": 2
+      }
+    ],
+    "top_10_regateadores": [
+      {
+        "nombre": "Eden Hazard",
+        "valor": 40
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Promedio Todo el Torneo",
+        "promedio_goles": 2.64
+      },
+      {
+        "equipo": "Promedio Campeón",
+        "promedio_goles": 2
+      }
+    ]
+  },
+  {
+    "edicion": 2026,
+    "top_10_goleadores": [
+      {
+        "nombre": "Kylian Mbappé",
+        "valor": 10
+      },
+      {
+        "nombre": "Lionel Messi",
+        "valor": 8
+      },
+      {
+        "nombre": "Jude Bellingham",
+        "valor": 7
+      },
+      {
+        "nombre": "Erling Haaland",
+        "valor": 7
+      },
+      {
+        "nombre": "Harry Kane",
+        "valor": 6
+      },
+      {
+        "nombre": "Ousmane Dembélé",
+        "valor": 6
+      },
+      {
+        "nombre": "Mikel Oyarzabal",
+        "valor": 5
+      },
+      {
+        "nombre": "Julián Quiñones",
+        "valor": 4
+      },
+      {
+        "nombre": "Ismaïla Sarr",
+        "valor": 4
+      },
+      {
+        "nombre": "Vinícius Júnior",
+        "valor": 4
+      }
+    ],
+    "top_10_asistidores": [
+      {
+        "nombre": "Michael Olise",
+        "valor": 7
+      },
+      {
+        "nombre": "Lionel Messi",
+        "valor": 4
+      },
+      {
+        "nombre": "Brahim Díaz",
+        "valor": 4
+      },
+      {
+        "nombre": "Martin Ødegaard",
+        "valor": 4
+      },
+      {
+        "nombre": "Bruno Guimarães",
+        "valor": 4
+      },
+      {
+        "nombre": "Kylian Mbappé",
+        "valor": 4
+      },
+      {
+        "nombre": "Roberto Alvarado",
+        "valor": 3
+      },
+      {
+        "nombre": "Alexander Isak",
+        "valor": 3
+      },
+      {
+        "nombre": "Florian Wirtz",
+        "valor": 3
+      },
+      {
+        "nombre": "Bukayo Saka",
+        "valor": 3
+      }
+    ],
+    "top_10_regateadores": [
+      {
+        "nombre": "Lionel Messi",
+        "valor": 28
+      },
+      {
+        "nombre": "Vinícius Júnior",
+        "valor": 24
+      },
+      {
+        "nombre": "Kylian Mbappé",
+        "valor": 21
+      },
+      {
+        "nombre": "Lamine Yamal",
+        "valor": 19
+      },
+      {
+        "nombre": "Jude Bellingham",
+        "valor": 18
+      },
+      {
+        "nombre": "Jamal Musiala",
+        "valor": 17
+      },
+      {
+        "nombre": "Khvicha Kvaratskhelia",
+        "valor": 16
+      },
+      {
+        "nombre": "Jérémy Doku",
+        "valor": 15
+      },
+      {
+        "nombre": "Rafael Leão",
+        "valor": 14
+      },
+      {
+        "nombre": "Alphonso Davies",
+        "valor": 13
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Bélgica",
+        "promedio_goles": 2.4
+      },
+      {
+        "equipo": "España",
+        "promedio_goles": 2.25
+      },
+      {
+        "equipo": "Francia",
+        "promedio_goles": 2.14
+      },
+      {
+        "equipo": "Alemania",
+        "promedio_goles": 2.1
+      },
+      {
+        "equipo": "Argentina",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Brasil",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Portugal",
+        "promedio_goles": 1.9
+      },
+      {
+        "equipo": "Inglaterra",
+        "promedio_goles": 1.85
+      },
+      {
+        "equipo": "Países Bajos",
+        "promedio_goles": 1.8
+      },
+      {
+        "equipo": "México",
+        "promedio_goles": 1.75
+      }
+    ]
+  },
+  {
+    "edicion": 2022,
+    "top_10_goleadores": [
+      {
+        "nombre": "Kylian Mbappé",
+        "valor": 8
+      },
+      {
+        "nombre": "Lionel Messi",
+        "valor": 7
+      },
+      {
+        "nombre": "Julián Álvarez",
+        "valor": 4
+      },
+      {
+        "nombre": "Olivier Giroud",
+        "valor": 4
+      },
+      {
+        "nombre": "Gonçalo Ramos",
+        "valor": 3
+      },
+      {
+        "nombre": "Álvaro Morata",
+        "valor": 3
+      },
+      {
+        "nombre": "Marcus Rashford",
+        "valor": 3
+      },
+      {
+        "nombre": "Enner Valencia",
+        "valor": 3
+      },
+      {
+        "nombre": "Bukayo Saka",
+        "valor": 3
+      },
+      {
+        "nombre": "Richarlison",
+        "valor": 3
+      }
+    ],
+    "top_10_asistidores": [
+      {
+        "nombre": "Lionel Messi",
+        "valor": 3
+      },
+      {
+        "nombre": "Antoine Griezmann",
+        "valor": 3
+      },
+      {
+        "nombre": "Harry Kane",
+        "valor": 3
+      },
+      {
+        "nombre": "Bruno Fernandes",
+        "valor": 3
+      },
+      {
+        "nombre": "Ivan Perišić",
+        "valor": 3
+      },
+      {
+        "nombre": "Kylian Mbappé",
+        "valor": 2
+      },
+      {
+        "nombre": "Ousmane Dembélé",
+        "valor": 2
+      },
+      {
+        "nombre": "Jordi Alba",
+        "valor": 2
+      },
+      {
+        "nombre": "João Félix",
+        "valor": 2
+      },
+      {
+        "nombre": "Vinícius Júnior",
+        "valor": 2
+      }
+    ],
+    "top_10_regateadores": [
+      {
+        "nombre": "Kylian Mbappé",
+        "valor": 21
+      },
+      {
+        "nombre": "Jamal Musiala",
+        "valor": 19
+      },
+      {
+        "nombre": "Lionel Messi",
+        "valor": 15
+      },
+      {
+        "nombre": "Sofiane Boufal",
+        "valor": 14
+      },
+      {
+        "nombre": "Ángel Di María",
+        "valor": 13
+      },
+      {
+        "nombre": "Ousmane Dembélé",
+        "valor": 11
+      },
+      {
+        "nombre": "Neymar",
+        "valor": 9
+      },
+      {
+        "nombre": "Ismaïla Sarr",
+        "valor": 9
+      },
+      {
+        "nombre": "Hakim Ziyech",
+        "valor": 8
+      },
+      {
+        "nombre": "Christian Pulisic",
+        "valor": 7
+      }
+    ],
+    "promedio_goles_equipos": [
+      {
+        "equipo": "Inglaterra",
+        "promedio_goles": 2.6
+      },
+      {
+        "equipo": "Portugal",
+        "promedio_goles": 2.4
+      },
+      {
+        "equipo": "Francia",
+        "promedio_goles": 2.28
+      },
+      {
+        "equipo": "España",
+        "promedio_goles": 2.25
+      },
+      {
+        "equipo": "Argentina",
+        "promedio_goles": 2.14
+      },
+      {
+        "equipo": "Países Bajos",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Alemania",
+        "promedio_goles": 2
+      },
+      {
+        "equipo": "Brasil",
+        "promedio_goles": 1.6
+      },
+      {
+        "equipo": "Suiza",
+        "promedio_goles": 1.25
+      },
+      {
+        "equipo": "Croacia",
+        "promedio_goles": 1.14
+      }
+    ]
+  }
+]
