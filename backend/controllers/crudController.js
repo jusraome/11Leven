@@ -105,6 +105,22 @@ function controller(resource) {
             params.push(`%${req.query.estadio}%`);
             conditions.push(`p.estadio ILIKE $${params.length}`);
           }
+          if (req.query.q && req.query.q.trim()) {
+            params.push(`%${req.query.q.trim()}%`);
+            const pIdx = `$${params.length}`;
+            conditions.push(`(
+              p.estadio ILIKE ${pIdx}
+              OR e.ciudad ILIKE ${pIdx}
+              OR e.pais ILIKE ${pIdx}
+              OR p.fase_torneo ILIKE ${pIdx}
+              OR p.estado_partido ILIKE ${pIdx}
+              OR EXISTS (
+                SELECT 1 FROM alineacion a
+                JOIN seleccion s ON s.id_seleccion = a.id_seleccion
+                WHERE a.id_partido = p.id_partido AND s.nombre ILIKE ${pIdx}
+              )
+            )`);
+          }
           const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
           const { rows } = await db.query(
             `SELECT p.*, t.anio AS anio_torneo, t.nombre AS nombre_torneo,
@@ -113,6 +129,44 @@ function controller(resource) {
              JOIN torneo t ON t.id_torneo = p.id_torneo
              JOIN estadio e ON e.id_estadio = p.id_estadio${where}
              ORDER BY p.fecha ASC, p.hora ASC, p.id_partido ASC`,
+            params
+          );
+          return res.json(rows);
+        }
+
+        if (resource === 'estadios') {
+          const byTournament = Boolean(req.query.anio || req.query.id_torneo);
+          if (req.query.id_torneo) {
+            params.push(req.query.id_torneo);
+            conditions.push(`p.id_torneo = $${params.length}`);
+          }
+          if (req.query.anio) {
+            params.push(req.query.anio);
+            conditions.push(`t.anio = $${params.length}`);
+          }
+          if (req.query.q && req.query.q.trim()) {
+            params.push(`%${req.query.q.trim()}%`);
+            const pIdx = `$${params.length}`;
+            conditions.push(`(e.nombre ILIKE ${pIdx} OR e.ciudad ILIKE ${pIdx} OR e.pais ILIKE ${pIdx})`);
+          }
+          const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
+          if (byTournament) {
+            const { rows } = await db.query(
+              `SELECT e.*,
+                      COUNT(DISTINCT p.id_partido)::int AS total_partidos,
+                      MIN(p.fecha) AS primer_partido,
+                      MAX(p.fecha) AS ultimo_partido
+               FROM estadio e
+               JOIN partido p ON p.id_estadio = e.id_estadio
+               JOIN torneo t ON t.id_torneo = p.id_torneo${where}
+               GROUP BY e.id_estadio
+               ORDER BY total_partidos DESC, e.capacidad DESC, e.nombre ASC`,
+              params
+            );
+            return res.json(rows);
+          }
+          const { rows } = await db.query(
+            `SELECT e.* FROM estadio e${where} ORDER BY e.id_estadio DESC`,
             params
           );
           return res.json(rows);
@@ -127,13 +181,30 @@ function controller(resource) {
             params.push(req.query.anio);
             conditions.push(`t.anio = $${params.length}`);
           }
+          if (req.query.q && req.query.q.trim()) {
+            params.push(`%${req.query.q.trim()}%`);
+            const pIdx = `$${params.length}`;
+            conditions.push(`(
+              s.nombre ILIKE ${pIdx}
+              OR s.grupo_fifa ILIKE ${pIdx}
+              OR f.sigla ILIKE ${pIdx}
+              OR f.nombre_completo ILIKE ${pIdx}
+              OR COALESCE(dt.nombre, '') ILIKE ${pIdx}
+            )`);
+          }
           const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
           const { rows } = await db.query(
             `SELECT s.*, t.anio AS anio_torneo, t.nombre AS nombre_torneo,
-                    f.sigla AS federacion_sigla, f.nombre_completo AS federacion_nombre
+                    f.sigla AS federacion_sigla, f.nombre_completo AS federacion_nombre,
+                    dt.nombre AS director_tecnico, dt.nacionalidad AS dt_nacionalidad,
+                    dt.formacion_preferida,
+                    (SELECT COUNT(*)::int FROM jugador j WHERE j.id_seleccion = s.id_seleccion) AS total_jugadores,
+                    (SELECT COUNT(*)::int FROM alineacion a WHERE a.id_seleccion = s.id_seleccion) AS total_partidos,
+                    (SELECT COALESCE(SUM(a.goles), 0)::int FROM alineacion a WHERE a.id_seleccion = s.id_seleccion) AS goles_favor
              FROM seleccion s
              JOIN torneo t ON t.id_torneo = s.id_torneo
-             JOIN federacion f ON f.id_federacion = s.id_federacion${where}
+             JOIN federacion f ON f.id_federacion = s.id_federacion
+             LEFT JOIN director_tecnico dt ON dt.id_seleccion = s.id_seleccion${where}
              ORDER BY s.grupo_fifa ASC, s.nombre ASC`,
             params
           );
@@ -190,13 +261,35 @@ function controller(resource) {
             params.push(`%${req.query.nombre}%`);
             conditions.push(`j.nombre ILIKE $${params.length}`);
           }
+          if (req.query.q && req.query.q.trim()) {
+            params.push(`%${req.query.q.trim()}%`);
+            const pIdx = `$${params.length}`;
+            conditions.push(`(
+              j.nombre ILIKE ${pIdx}
+              OR j.posicion ILIKE ${pIdx}
+              OR s.nombre ILIKE ${pIdx}
+              OR CAST(j.dorsal AS TEXT) ILIKE ${pIdx}
+              OR f.sigla ILIKE ${pIdx}
+            )`);
+          }
           const where = conditions.length ? ` WHERE ${conditions.join(' AND ')}` : '';
+          const orderBy = req.query.q && req.query.q.trim()
+            ? 'goles_torneo DESC, asistencias_torneo DESC, s.nombre ASC, j.dorsal ASC'
+            : 's.nombre ASC, j.dorsal ASC';
           const { rows } = await db.query(
-            `SELECT j.*, s.nombre AS seleccion_nombre, t.anio AS anio_torneo
+            `SELECT j.*, s.nombre AS seleccion_nombre, s.bandera AS seleccion_bandera,
+                    s.grupo_fifa, f.sigla AS federacion_sigla, t.anio AS anio_torneo,
+                    COUNT(DISTINCT aj.id_alineacion)::int AS partidos_convocado,
+                    COALESCE(SUM(aj.goles), 0)::int AS goles_torneo,
+                    COALESCE(SUM(aj.asistencias), 0)::int AS asistencias_torneo,
+                    COALESCE(SUM(aj.regates), 0)::int AS regates_torneo
              FROM jugador j
              JOIN seleccion s ON s.id_seleccion = j.id_seleccion
-             JOIN torneo t ON t.id_torneo = s.id_torneo${where}
-             ORDER BY s.nombre ASC, j.dorsal ASC`,
+             JOIN federacion f ON f.id_federacion = s.id_federacion
+             JOIN torneo t ON t.id_torneo = s.id_torneo
+             LEFT JOIN alineacion_jugador aj ON aj.id_jugador = j.id_jugador${where}
+             GROUP BY j.id_jugador, s.id_seleccion, f.id_federacion, t.id_torneo
+             ORDER BY ${orderBy}`,
             params
           );
           return res.json(rows);

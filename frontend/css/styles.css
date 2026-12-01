@@ -313,17 +313,17 @@ footer {
   padding:16px 24px}
 .admin-shell {
   display:grid;
-  grid-template-columns:270px 1fr;
-  max-width:1440px;
+  grid-template-columns:235px 1fr;
+  max-width:100%;
   margin:auto;
   min-height:calc(100vh - 78px)}
 .admin-shell>aside {
   background:#ecf0ec;
-  padding:46px 28px;
+  padding:32px 20px;
   border-right:1px solid var(--line)}
 .admin-shell aside h1 {
   margin:8px 0;
-  font-size:28px}
+  font-size:26px}
 .admin-shell aside p {
   color:var(--muted);
   font-size:13px;
@@ -332,10 +332,10 @@ footer {
   display:flex;
   flex-direction:column;
   gap:5px;
-  margin-top:30px}
+  margin-top:24px}
 .tabs button {
   text-align:left;
-  padding:12px 14px;
+  padding:11px 14px;
   background:transparent;
   border-radius:8px;
   color:#526059}
@@ -343,10 +343,10 @@ footer {
   background:var(--ink);
   color:var(--lime)}
 .admin-content {
-  padding:46px;
+  padding:28px 32px;
   min-width:0}
 .table-wrap {
-  overflow:auto;
+  overflow-x:auto;
   background:white;
   border:1px solid var(--line);
   border-radius:12px}
@@ -356,7 +356,7 @@ table {
   font-size:13px}
 th,td {
   text-align:left;
-  padding:14px 16px;
+  padding:11px 12px;
   border-bottom:1px solid var(--line);
   white-space:nowrap}
 th {
@@ -367,15 +367,34 @@ th {
   color:#5f6962}
 tr:last-child td {
   border-bottom:0}
+.cell-match {
+  display:block;
+  max-width:230px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap}
+.table-wrap th:last-child {
+  position:sticky;
+  right:0;
+  z-index:2;
+  background:#f0f3f0;
+  box-shadow:-6px 0 10px -6px rgba(10,13,12,.1)}
 .actions {
   display:flex;
-  gap:7px}
+  gap:6px;
+  align-items:center;
+  position:sticky;
+  right:0;
+  z-index:1;
+  background:var(--white);
+  box-shadow:-6px 0 10px -6px rgba(10,13,12,.1)}
 .actions button {
   background:#e7f2ec;
   color:var(--green);
-  padding:7px 9px;
+  padding:7px 10px;
   border-radius:6px;
-  font-size:11px}
+  font-size:11px;
+  white-space:nowrap}
 .actions button.danger {
   background:#fae8e6;
   color:#a5261e}

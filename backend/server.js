@@ -15,6 +15,26 @@ const app = express();
 const frontend = path.join(__dirname, '..', 'frontend');
 app.use(express.json());
 
+app.use((req, res, next) => {
+  if (!req.path.startsWith('/api')) return next();
+  const inicio = Date.now();
+  res.on('finish', () => {
+    const ms = Date.now() - inicio;
+    console.log(`[API] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${ms} ms)`);
+  });
+  next();
+});
+
+app.use((req, res, next) => {
+  if (!req.path.startsWith('/api')) return next();
+  const inicio = Date.now();
+  res.on('finish', () => {
+    const ms = Date.now() - inicio;
+    console.log(`[API] ${req.method} ${req.originalUrl} -> ${res.statusCode} (${ms} ms)`);
+  });
+  next();
+});
+
 app.post('/api/admin/login', adminAuth.login);
 app.post('/api/admin/logout', adminAuth.logout);
 app.get('/api/admin/session', (req, res) => res.json({ authenticated: Boolean(adminAuth.currentSession(req)) }));

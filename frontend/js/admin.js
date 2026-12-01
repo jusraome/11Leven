@@ -4,7 +4,7 @@ const schemas = {
   torneos: {
     title: 'Mundiales (Torneos)',
     singular: 'mundial',
-    eyebrow: 'Catálogo · Tabla torneo',
+    eyebrow: 'Catálogo de Ediciones',
     id: 'id_torneo',
     columns: ['anio', 'nombre', 'pais_sede', 'campeon', 'cantidad_equipos', 'cantidad_partidos'],
     fields: {
@@ -22,7 +22,7 @@ const schemas = {
   federaciones: {
     title: 'Federaciones FIFA',
     singular: 'federación',
-    eyebrow: 'Catálogo · Tabla federacion (RN-13)',
+    eyebrow: 'Confederaciones Continentales',
     id: 'id_federacion',
     columns: ['sigla', 'nombre_completo', 'region', 'cupos_mundial'],
     fields: {
@@ -35,7 +35,7 @@ const schemas = {
   estadios: {
     title: 'Estadios Oficiales',
     singular: 'estadio',
-    eyebrow: 'Catálogo · Tabla estadio (RN-14)',
+    eyebrow: 'Sedes Oficiales',
     id: 'id_estadio',
     columns: ['nombre', 'ciudad', 'pais', 'capacidad'],
     fields: {
@@ -48,7 +48,7 @@ const schemas = {
   selecciones: {
     title: 'Selecciones',
     singular: 'selección',
-    eyebrow: 'Catálogo + Procedimiento pr_sincronizar_plantilla',
+    eyebrow: 'Selecciones Participantes',
     id: 'id_seleccion',
     columns: ['nombre', 'id_torneo', 'federacion_sigla', 'grupo_fifa', 'bandera'],
     fields: {
@@ -62,7 +62,7 @@ const schemas = {
   directores_tecnicos: {
     title: 'Directores Técnicos',
     singular: 'director técnico',
-    eyebrow: 'Relación 1:1 · Tabla director_tecnico (RN-15)',
+    eyebrow: 'Cuerpo Técnico',
     id: 'id_dt',
     columns: ['nombre', 'nacionalidad', 'formacion_preferida', 'id_seleccion'],
     fields: {
@@ -75,7 +75,7 @@ const schemas = {
   jugadores: {
     title: 'Jugadores',
     singular: 'jugador',
-    eyebrow: 'Plantillas · Tabla jugador (RN-01, RN-02)',
+    eyebrow: 'Plantillas de Selecciones',
     id: 'id_jugador',
     columns: ['nombre', 'dorsal', 'posicion', 'id_seleccion'],
     fields: {
@@ -88,7 +88,7 @@ const schemas = {
   partidos: {
     title: 'Partidos',
     singular: 'partido',
-    eyebrow: 'Calendario · Tabla partido (RN-04, RN-14)',
+    eyebrow: 'Calendario Oficial',
     id: 'id_partido',
     columns: ['id_torneo', 'fecha', 'hora', 'estadio', 'fase_torneo', 'estado_partido'],
     fields: {
@@ -103,7 +103,7 @@ const schemas = {
   alineaciones: {
     title: 'Alineaciones',
     singular: 'alineación',
-    eyebrow: 'Caso de Uso Principal (R8) · Vista R6 · Procedimientos R3',
+    eyebrow: 'Gestión de Alineaciones',
     id: 'id_alineacion',
     columns: ['id_alineacion', 'id_partido', 'seleccion_nombre', 'federacion_sigla', 'formacion_tactica', 'total_titulares', 'estado'],
     fields: {
@@ -118,7 +118,7 @@ const schemas = {
   usuarios: {
     title: 'Usuarios',
     singular: 'usuario',
-    eyebrow: 'Suscriptores de Alertas · Tabla usuario',
+    eyebrow: 'Suscriptores de Alertas',
     id: 'id_usuario',
     columns: ['nombre', 'correo', 'idioma', 'notificaciones'],
     fields: {
@@ -131,7 +131,7 @@ const schemas = {
   notificaciones: {
     title: 'Notificaciones',
     singular: 'notificación',
-    eyebrow: 'Generadas por Trigger AFTER RN-09 · Tabla notificacion',
+    eyebrow: 'Alertas de Alineaciones',
     id: 'id_notificacion',
     columns: ['id_notificacion', 'fecha_envio', 'estado', 'usuario_nombre', 'seleccion_nombre'],
     fields: {
@@ -144,7 +144,7 @@ const schemas = {
   'historial-alineaciones': {
     title: 'Historial de Cambios de Alineación',
     singular: 'registro de historial',
-    eyebrow: 'Auditoría Automática · Trigger AFTER trg_alineacion_historial (RN-12)',
+    eyebrow: 'Registro de Auditoría',
     id: 'id_historial',
     readOnly: true,
     columns: ['id_historial', 'id_alineacion', 'seleccion_nombre', 'formacion_anterior', 'formacion_nueva', 'estado_anterior', 'estado_nuevo', 'motivo_cambio', 'fecha_cambio'],
@@ -213,11 +213,30 @@ function options(items, id, text, selected) {
   return `<option value="">Selecciona…</option>${items.map((item) => `<option value="${item[id]}" ${String(item[id]) === String(selected) ? 'selected' : ''}>${escapeHtml(text(item))}</option>`).join('')}`;
 }
 
-async function loadReferenceData() {
+let yearFilterInitialized = false;
+
+function syncYearFilterOptions(preferredYear = null) {
+  if (!adminYearFilter) return;
+  const previous = preferredYear !== null
+    ? String(preferredYear)
+    : (yearFilterInitialized ? adminYearFilter.value : '2026');
+  const sorted = [...cache.torneos].sort((a, b) => Number(b.anio) - Number(a.anio));
+  adminYearFilter.innerHTML =
+    sorted.map((t) => `<option value="${escapeHtml(t.anio)}">Mundial ${escapeHtml(t.anio)}</option>`).join('') +
+    '<option value="">Todos los mundiales</option>';
+
+  const hasPrevious = previous === '' || sorted.some((t) => String(t.anio) === previous);
+  adminYearFilter.value = hasPrevious ? previous : (sorted[0] ? String(sorted[0].anio) : '');
+  yearFilterInitialized = true;
+}
+
+async function loadReferenceData(preferredYear = null) {
+  cache.torneos = await api.get('/torneos');
+  syncYearFilterOptions(preferredYear);
+
   const yr = adminYearFilter?.value || '';
   const yrQuery = yr ? `?anio=${yr}` : '';
   [
-    cache.torneos,
     cache.federaciones,
     cache.estadios,
     cache.selecciones,
@@ -225,7 +244,6 @@ async function loadReferenceData() {
     cache.usuarios,
     cache.alineaciones
   ] = await Promise.all([
-    api.get('/torneos'),
     api.get('/federaciones'),
     api.get('/estadios'),
     api.get(`/selecciones${yrQuery}`),
@@ -236,8 +254,9 @@ async function loadReferenceData() {
 }
 
 async function renderReportsView() {
-  const reportYear = adminYearFilter?.value || '2026';
-  document.querySelector('#resourceLabel').textContent = 'Consultas Analíticas en PostgreSQL · R3 y R5';
+  await loadReferenceData();
+  const reportYear = adminYearFilter?.value || (cache.torneos[0]?.anio ? String(cache.torneos[0].anio) : '2026');
+  document.querySelector('#resourceLabel').textContent = 'Analítica del Torneo';
   document.querySelector('#resourceTitle').textContent = `Reportes Tácticos y Estadísticas (Mundial ${reportYear})`;
   newRecordBtn.hidden = true;
   yearFilterWrap.hidden = false;
@@ -254,7 +273,7 @@ async function renderReportsView() {
     reportsPanel.innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
         <div class="table-wrap" style="padding:20px">
-          <span class="eyebrow">Función Almacenada · fn_reporte_formaciones(2026) (R3)</span>
+          <span class="eyebrow">Distribución Táctica</span>
           <h3 style="margin:6px 0 14px">Formaciones más usadas (Confirmadas)</h3>
           <table>
             <thead><tr><th>Formación</th><th>Veces usada</th><th>Porcentaje</th></tr></thead>
@@ -265,7 +284,7 @@ async function renderReportsView() {
         </div>
 
         <div class="table-wrap" style="padding:20px">
-          <span class="eyebrow">Subconsulta Correlacionada · R5</span>
+          <span class="eyebrow">Balance por Selección</span>
           <h3 style="margin:6px 0 14px">Rendimiento y Victorias por Selección</h3>
           <table>
             <thead><tr><th>Selección</th><th>Fed.</th><th>PJ</th><th>Goles</th><th>Prom.</th><th>Victorias</th></tr></thead>
@@ -276,8 +295,8 @@ async function renderReportsView() {
         </div>
 
         <div class="table-wrap" style="padding:20px;grid-column:1/-1">
-          <span class="eyebrow">Agregación con Índice idx_aj_jugador · R7</span>
-          <h3 style="margin:6px 0 14px">Líderes Individuales Registrados en Alineaciones (Mundial 2026)</h3>
+          <span class="eyebrow">Rendimiento Individual</span>
+          <h3 style="margin:6px 0 14px">Líderes Individuales Registrados en Alineaciones (Mundial ${escapeHtml(reportYear)})</h3>
           <table>
             <thead><tr><th>Jugador</th><th>Selección</th><th>Partidos</th><th>Goles</th><th>Asistencias</th><th>Regates</th></tr></thead>
             <tbody>
@@ -310,10 +329,10 @@ function renderTableRows() {
           ${schema.readOnly ? '' : `
             <td class="actions">
               ${resource === 'alineaciones' && row.estado === 'Pendiente'
-                ? `<button data-confirm="${row[schema.id]}" title="Ejecutar CALL pr_confirmar_alineacion">✓ Confirmar</button>`
+                ? `<button data-confirm="${row[schema.id]}" title="Confirmar alineación">Confirmar</button>`
                 : ''}
               ${resource === 'selecciones'
-                ? `<button data-sync="${row[schema.id]}" data-name="${escapeHtml(row.nombre)}" title="Ejecutar CALL pr_sincronizar_plantilla">⟳ Plantilla JSON</button>`
+                ? `<button data-sync="${row[schema.id]}" data-name="${escapeHtml(row.nombre)}" title="Sincronizar plantilla JSON">Plantilla JSON</button>`
                 : ''}
               <button data-edit="${row[schema.id]}">Editar</button>
               <button data-delete="${row[schema.id]}" class="danger">Eliminar</button>
@@ -324,7 +343,7 @@ function renderTableRows() {
     : `<tr><td colspan="${schema.columns.length + (schema.readOnly ? 0 : 1)}" class="empty-cell">No hay registros que coincidan.</td></tr>`;
 }
 
-async function loadTable(keepFlash = false) {
+async function loadTable(keepFlash = false, preferredYear = null) {
   if (!keepFlash) flash.hidden = true;
   if (resource === 'reportes') {
     if (adminSearchInput) adminSearchInput.hidden = true;
@@ -337,7 +356,7 @@ async function loadTable(keepFlash = false) {
   yearFilterWrap.hidden = !yearScopedResources.has(resource);
 
   try {
-    await loadReferenceData();
+    await loadReferenceData(preferredYear);
     const yr = adminYearFilter?.value || '';
     const query = yearScopedResources.has(resource) && yr ? `?anio=${yr}` : '';
     const rows = await api.get(`/${resource}${query}`);
@@ -363,7 +382,9 @@ function displayValue(field, value) {
   if (field === 'id_seleccion') return escapeHtml(cache.selecciones.find((s) => s.id_seleccion === value)?.nombre || value);
   if (field === 'id_partido') {
     const p = cache.partidos.find((x) => x.id_partido === value);
-    return escapeHtml(p ? `#${p.id_partido} · ${p.fecha} · ${p.estadio}` : value);
+    if (!p) return escapeHtml(value);
+    const full = `#${p.id_partido} · ${p.fecha} · ${p.estadio}`;
+    return `<span class="cell-match" title="${escapeHtml(full)}">${escapeHtml(full)}</span>`;
   }
   if (field === 'id_usuario') return escapeHtml(cache.usuarios.find((x) => x.id_usuario === value)?.nombre || value);
   if (field === 'estado') {
@@ -441,7 +462,7 @@ function updateStarterCounter() {
   const roles = [...document.querySelectorAll('.player-pick .role')].map((s) => s.value);
   const starters = roles.filter((r) => r === 'Titular').length;
   const subs = roles.filter((r) => r === 'Suplente').length;
-  summaryEl.textContent = `Seleccionados actualmente: ${starters} titular(es) y ${subs} suplente(s). (Si envías un número distinto de 11 titulares, PostgreSQL revertirá la transacción con ROLLBACK).`;
+  summaryEl.textContent = `Seleccionados actualmente: ${starters} titular(es) y ${subs} suplente(s). Debes seleccionar exactamente 11 titulares.`;
 }
 
 const dialogNotice = document.querySelector('#dialogNotice');
@@ -452,7 +473,12 @@ async function openForm(id = null) {
     dialogNotice.hidden = true;
     const schema = schemas[resource];
     let record = {};
-    if (id) record = await api.get(`/${resource}/${id}`);
+    if (id) {
+      record = await api.get(`/${resource}/${id}`);
+    } else if (schema.fields.id_torneo && adminYearFilter?.value) {
+      const activeTorneo = cache.torneos.find((t) => String(t.anio) === String(adminYearFilter.value));
+      if (activeTorneo) record.id_torneo = activeTorneo.id_torneo;
+    }
     document.querySelector('#recordId').value = id || '';
     document.querySelector('#formTitle').textContent = `${id ? 'Editar' : 'Nuevo'} ${schema.singular || resource}`;
     document.querySelector('#formFields').innerHTML = Object.entries(schema.fields).map(([name, spec]) => inputFor(name, spec, record[name])).join('');
@@ -522,8 +548,9 @@ form.addEventListener('submit', async (event) => {
     }
     await (id ? api.put(`/${resource}/${id}`, data) : api.post(`/${resource}`, data));
     dialog.close();
-    showNotice(flash, 'Operación guardada exitosamente en PostgreSQL.', 'success');
-    await loadTable(true);
+    showNotice(flash, 'Cambios guardados correctamente.', 'success');
+    const nextYear = resource === 'torneos' && data.anio ? String(data.anio) : null;
+    await loadTable(true, nextYear);
   } catch (error) {
     showNotice(dialogNotice, error.message);
     showNotice(flash, error.message);
@@ -575,7 +602,7 @@ document.querySelector('#tableBody').addEventListener('click', async (event) => 
       const res = await api.post(`/alineaciones/${confirmId}/confirmar`, {});
       showNotice(
         flash,
-        `${res.mensaje} Notificaciones generadas por trigger RN-09: ${res.notificaciones_generadas}.`,
+        `${res.mensaje} Notificaciones enviadas: ${res.notificaciones_generadas}.`,
         'success'
       );
       await loadTable(true);

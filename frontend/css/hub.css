@@ -216,14 +216,20 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 14px 20px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.tournament-nav-bar .back {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tournament-pills {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
-  overflow-x: auto;
   padding: 4px 0;
 }
 

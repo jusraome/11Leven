@@ -20,4 +20,20 @@ const pool = new Pool({
   idleTimeoutMillis: 30000
 });
 
+const originalQuery = pool.query.bind(pool);
+pool.query = async (text, params) => {
+  const inicio = Date.now();
+  try {
+    const res = await originalQuery(text, params);
+    const ms = Date.now() - inicio;
+    const sqlLimpio = String(text).replace(/\s+/g, ' ').trim();
+    console.log(`[SQL] (${ms} ms, ${res.rowCount ?? 0} filas) ${sqlLimpio}`);
+    if (params?.length) console.log('      Params:', params);
+    return res;
+  } catch (err) {
+    console.error(`[SQL ERROR] ${err.code || ''} ${err.message}`);
+    throw err;
+  }
+};
+
 module.exports = pool;
